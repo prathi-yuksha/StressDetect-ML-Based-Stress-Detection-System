@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stress Level Detection System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("{{ url_for('static', filename='background.jpg') }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(68, 67, 67, 0.683);
+    background-blend-mode: multiply;
+    scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 97%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 999;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar .logo::before {
+            content: "🧠 ";
+            margin-right: 8px;
+            -webkit-text-fill-color: #ffd700;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar ul li a:hover {
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .navbar ul li a[href="/"] {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+        }
+
+        .container {
+            text-align: center;
+            /* background-color: rgba(96, 8, 8, 0.763); */
+            padding: 60px 20px;
+            margin: auto;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            /* box-shadow: 0 0 15px rgba(255, 255, 255, 0); */
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        a.button {
+            text-decoration: none;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        a.button:hover {
+            background: linear-gradient(135deg, #5a6fe1, #5e3f9c);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: auto;
+            padding: 20px;
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .navbar .logo {
+                font-size: 1.6rem;
+            }
+            
+            .navbar ul {
+                gap: 15px;
+            }
+            
+            .navbar ul li a {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            
+            .container {
+                padding: 40px 30px;
+            }
+            
+            .container h1 {
+                font-size: 2.2rem;
+            }
+            
+            .container p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar ul {
+                gap: 10px;
+            }
+            
+            .navbar ul li a {
+                font-size: 0.8rem;
+                padding: 4px 8px;
+            }
+            
+            .content-box {
+                padding: 30px 20px;
+            }
+            
+            .content-box h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">StressDetect</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/predict-form">Detect</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/recommendations">Stress Relief Guide</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Welcome to StressDetect</h1>
+        <p>Understand and manage your stress with our intelligent AI-powered stress level detection system.</p>
+        <a href="/predict-form" class="button">Start Stress Assessment</a>
+    </div>
+
+    <footer>
+        &copy; 2024 Stress Level Detection System. All rights reserved.
+    </footer>
+
+</body>
+</html>
